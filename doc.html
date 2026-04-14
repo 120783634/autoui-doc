@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoUI - 文档中心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        h2 {
+            color: #2575fc;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        h3 {
+            color: #6a11cb;
+            margin: 1.5rem 0 0.8rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .feature-card {
+            background: #f8f9ff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid #2575fc;
+        }
+        
+        .feature-title {
+            font-weight: bold;
+            color: #2575fc;
+            margin-bottom: 0.5rem;
+        }
+        
+        .api-section {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f2f7ff;
+        }
+        
+        code {
+            background-color: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AutoUI 文档中心</h1>
+            <div class="subtitle">AI驱动的Unity UI自动生成工具</div>
+        </header>
+        
+        <section class="section">
+            <h2>产品概述</h2>
+            <p>AutoUI是一款AI驱动的Unity UI自动生成工具，旨在通过人工智能技术自动化游戏开发中的UI制作流程。只需上传设计稿，即可快速生成高质量的Unity UI预制体，显著降低美术和程序在UI布局上的重复劳动，提高开发效率。</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-title">AI驱动UI生成</div>
+                    <p>根据上传的UI截图，自动生成对应的UI预制体结构</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">智能分组</div>
+                    <p>内置算法自动识别UI元素的空间关系（对齐、包含、层级），进行逻辑分组</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">切图智能匹配</div>
+                    <p>智能关联项目中的Sprite/Texture资源，减少手动赋值工作</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">工业级设计规范</div>
+                    <p>遵循Unity UI最佳实践，生成符合工业标准的组件结构</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>核心功能</h2>
+            <h3>AI生成UI</h3>
+            <p>AutoUI可以根据上传的UI设计稿，利用AI技术自动生成对应的UI预制体结构。这一功能极大地减少了手动创建UI的时间，让开发者能够专注于游戏逻辑本身。</p>
+            
+            <h3>智能分组</h3>
+            <p>内置的UI分组算法可以自动识别UI元素的空间关系，包括对齐、包含和层级关系，从而进行逻辑分组。这使得生成的UI结构更加合理和易于维护。</p>
+            
+            <h3>切图智能匹配</h3>
+            <p>系统会自动分析设计稿中的图像元素，并智能匹配项目中已有的Sprite和Texture资源，减少重复导入的工作量，提升资源利用率。</p>
+            
+            <h3>工业级设计规范</h3>
+            <p>生成的UI结构遵循Unity官方推荐的最佳实践和设计规范，确保生成的预制体具有良好的性能表现和可扩展性。</p>
+        </section>
+        
+        <section class="section">
+            <h2>技术架构</h2>
+            <p>AutoUI完全在Unity编辑器内运行，无需外部服务：</p>
+            <ul>
+                <li><strong>Unity Editor扩展</strong>：提供直观的编辑器界面，与Unity工作流完美集成。</li>
+                <li><strong>AI本地集成</strong>：通过安全的API接口与主流AI服务商集成，在保证数据安全的同时提供强大的AI能力。</li>
+                <li><strong>智能资源管理</strong>：自动分析和匹配项目中的纹理、精灵资源，减少手动配置工作。</li>
+            </ul>
+            
+            <h3>关键技术决策</h3>
+            <ul>
+                <li><strong>AI适配器模式</strong>：支持多种AI模型提供商（OpenAI, Claude, Qwen, GLM等），便于切换底层模型。</li>
+                <li><strong>Unity原生组件优先</strong>：生成的UI预制体优先使用Unity原生UI组件，确保兼容性和稳定性。</li>
+            </ul>
+        </section>
+        
+        <section class="section">
+            <h2>AI模型支持</h2>
+            <p>AutoUI支持多种主流AI模型提供商：</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>提供商</th>
+                        <th>模型名称</th>
+                        <th>特点</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>OpenAI</td>
+                        <td>GPT-4o</td>
+                        <td>强大的理解和生成能力</td>
+                    </tr>
+                    <tr>
+                        <td>Claude</td>
+                        <td>Claude 3</td>
+                        <td>优秀的推理和视觉分析能力</td>
+                    </tr>
+                    <tr>
+                        <td>通义千问</td>
+                        <td>Qwen-VL-Max</td>
+                        <td>中文优化，性价比高</td>
+                    </tr>
+                    <tr>
+                        <td>智谱AI</td>
+                        <td>GLM-4v</td>
+                        <td>国内访问速度快</td>
+                    </tr>
+                    <tr>
+                        <td>月之暗面</td>
+                        <td>Moonshot</td>
+                        <td>长文本理解能力强</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="section">
+            <h2>安装与配置</h2>
+            <h3>Unity集成</h3>
+            <ol>
+                <li>从Asset Store下载AutoUI包</li>
+                <li>在Unity中导入包</li>
+                <li>在菜单栏中打开AutoUI > Settings</li>
+                <li>配置AI提供商和API密钥</li>
+                <li>重启Unity编辑器使配置生效</li>
+            </ol>
+            
+            <h3>AI提供商配置</h3>
+            <p>在AutoUI设置面板中选择AI提供商并输入相应的API密钥：</p>
+            <ul>
+                <li>OpenAI：在<a href="https://platform.openai.com/" target="_blank">OpenAI官网</a>获取API密钥</li>
+                <li>Claude：在<a href="https://www.anthropic.com/" target="_blank">Anthropic官网</a>获取API密钥</li>
+                <li>通义千问：在<a href="https://dashscope.aliyun.com/" target="_blank">阿里云控制台</a>获取API密钥</li>
+                <li>智谱AI：在<a href="https://open.bigmodel.cn/" target="_blank">智谱AI开放平台</a>获取API密钥</li>
+            </ul>
+        </section>
+        
+        <section class="section">
+            <h2>使用指南</h2>
+            <h3>基本使用流程</h3>
+            <ol>
+                <li>准备UI设计图（PNG或JPG格式）</li>
+                <li>在Unity编辑器中打开AutoUI窗口（Tools > AutoUI）</li>
+                <li>上传UI截图和切图资源</li>
+                <li>点击"Generate UI"按钮</li>
+                <li>等待AI分析并生成UI预制体</li>
+                <li>在场景中使用生成的预制体</li>
+            </ol>
+            
+            <h3>最佳实践</h3>
+            <ul>
+                <li>使用清晰的设计图以获得更好的识别效果</li>
+                <li>将切图按照功能模块分组存放</li>
+                <li>保持UI元素的清晰边界，避免过度叠加效果</li>
+                <li>利用切图智能匹配功能，预先整理好项目中的纹理资源</li>
+            </ul>
+        </section>
+        
+        <section class="section">
+            <h2>常见问题</h2>
+            <h3>AI生成的UI结构不够准确怎么办？</h3>
+            <p>可以尝试更换不同的AI模型提供商，或者调整设计图的清晰度和复杂度。如果问题持续存在，请联系技术支持。</p>
+            
+            <h3>如何优化生成的UI性能？</h3>
+            <p>AutoUI生成的UI已经按照Unity最佳实践进行了优化，但在特殊情况下您可以手动调整生成的预制体结构，例如合并相似的嵌套层级或优化锚点设置。</p>
+            
+            <h3>是否支持动画生成？</h3>
+            <p>目前AutoUI专注于静态UI结构的生成，动画部分需要手动添加。未来版本可能会考虑加入动画生成功能。</p>
+        </section>
+        
+        <div class="footer">
+            <p>© 2026 AutoUI. All rights reserved.</p>
+            <p>For support, please contact us at 120783634@qq.com</p>
+        </div>
+    </div>
+</body>
+</html>
